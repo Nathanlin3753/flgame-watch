@@ -408,7 +408,7 @@
             } else {
                 var range = map.lo === map.hi ? map.lo + " 等" : map.lo + "–" + map.hi + " 等";
                 tip.appendChild(el("div", "none", range));
-                var order = ["寶物", "家卡", "玩具", "工作產物", "算盤", "棒類", "裝備"];
+                var order = ["寶物", "家卡", "玩具", "工作產物", "算盤", "棒類", "刀類", "拳套", "裝備"];
                 order.forEach(function (kind) {
                     var names = map.items.filter(function (it) { return it.k === kind; }).map(function (it) { return it.n; });
                     if (names.length) tip.appendChild(el("div", "", kind + "　" + names.join("、")));

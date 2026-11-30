@@ -94,16 +94,17 @@
         .list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .row {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
             background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 14px;
             padding: 8px 12px;
         }
-        .icon { width: 32px; height: 32px; image-rendering: pixelated; flex: 0 0 auto; }
+        .icon { width: 32px; height: 32px; margin-top: 2px; image-rendering: pixelated; flex: 0 0 auto; }
         .name { font-weight: 700; }
-        .meta { color: var(--muted); font-size: 0.84rem; }
+        .meta, .spot { color: var(--muted); font-size: 0.84rem; }
+        .spot { margin-top: 2px; }
         .empty {
             background: var(--panel);
             border: 1px dashed var(--line);
@@ -118,6 +119,7 @@
             color: var(--muted);
             font-size: 0.82rem;
         }
+        footer a { color: inherit; }
     </style>
 </head>
 <body>
@@ -137,16 +139,16 @@
                 <button class="theme" type="button" onclick="toggleTheme()">主題</button>
             </div>
             <h1>基礎工作</h1>
-            <p class="lead">六個原料工作，從低等級排到高。點一個看等級和工具。</p>
+            <p class="lead">六個原料工作，從低等級排到高。點一個看等級、工具和取得地點。</p>
             <div class="search">
-                <input id="q" type="search" placeholder="例如 老薑、十字鎬、偶然出現" autocomplete="off">
+                <input id="q" type="search" placeholder="例如 老薑、吉恩村、十字鎬" autocomplete="off">
                 <button class="ghost" id="clear" type="button" hidden>清除</button>
             </div>
             <div class="chips" id="chips"></div>
         </div>
         <p class="summary" id="summary"></p>
         <div id="view"></div>
-        <footer>整理自〈我要工作賺錢〉。</footer>
+        <footer>名稱、等級和工具整理自〈我要工作賺錢〉。取得地點整理自巴哈姆特攻略百科〈<a href="https://wiki2.gamer.com.tw/wiki.php?n=4707:%E5%9F%BA%E7%A4%8E%E5%B7%A5%E4%BD%9C" target="_blank" rel="noopener">基礎工作</a>〉。釣魚要在河邊或湖邊。豐收島已經沒開。</footer>
     </div>
     <script src="work-images.js"></script>
     <script src="basic-data.js"></script>
@@ -199,7 +201,7 @@
             data.forEach(function (item, i) {
                 if (!q && i !== state.id) return;
                 item.rows.forEach(function (row) {
-                    if (q && fold(row.name).indexOf(q) === -1 && fold(row.tool).indexOf(q) === -1 && fold(row.note).indexOf(q) === -1 && fold(item.name).indexOf(q) === -1) return;
+                    if (q && fold(row.name).indexOf(q) === -1 && fold(row.tool).indexOf(q) === -1 && fold(row.note).indexOf(q) === -1 && fold(row.spot).indexOf(q) === -1 && fold(item.name).indexOf(q) === -1) return;
                     shown.push({ skill: item.name, row: row });
                 });
             });
@@ -219,6 +221,7 @@
                 var meta = item.skill + " " + row.lv + " · " + row.tool;
                 if (row.note) meta += " · " + row.note;
                 text.appendChild(el("div", "meta", meta));
+                if (row.spot) text.appendChild(el("div", "spot", row.spot));
                 line.appendChild(text);
                 list.appendChild(line);
             });
