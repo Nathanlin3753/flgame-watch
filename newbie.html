@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新手</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --card: #f8fafc;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --accent: #7c3aed;
+            --accent-soft: #ede9fe;
+            --coord: #0369a1;
+            --warn: #fffbeb;
+            --warn-ink: #92400e;
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --card: #152033;
+            --ink: #f1f5f9;
+            --muted: #94a3b8;
+            --line: #334155;
+            --accent: #c4b5fd;
+            --accent-soft: #2e1065;
+            --coord: #7dd3fc;
+            --warn: #451a03;
+            --warn-ink: #fde68a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+        }
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 18px 64px; }
+        .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-bottom: 10px; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .pages { display: flex; flex-wrap: wrap; gap: 6px; }
+        .pages a {
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: var(--ink);
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 7px 12px;
+        }
+        .pages a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+        a.back, button.theme, button.ghost, .jump a {
+            font: inherit;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+        h1 { margin: 0; font-size: 1.8rem; letter-spacing: 0.04em; }
+        .progress { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+        .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .jump a { padding: 4px 10px; }
+        .jump a.done { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+        .lead { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+        .warn {
+            margin: 10px 0 0;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--warn);
+            color: var(--warn-ink);
+            font-size: 0.88rem;
+        }
+        .list { display: grid; gap: 14px; margin-top: 14px; }
+        .level {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 14px;
+            scroll-margin-top: 190px;
+        }
+        .level.done { border-color: var(--accent); }
+        .lvl { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+        .lvl h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+        .exp { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+        .lvl .fight { margin-left: auto; }
+        .quests { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 10px; align-items: start; }
+        .quest {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+        .line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; cursor: pointer; }
+        .line input, .fight input { margin: 0 2px 0 0; accent-color: var(--accent); }
+        .town, .need {
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 0 7px;
+        }
+        .town { color: var(--accent); background: var(--accent-soft); }
+        .need { color: var(--warn-ink); background: var(--warn); }
+        .name { font-weight: 700; }
+        .reward { display: inline-block; margin-left: 21px; margin-top: 2px; font-size: 0.84rem; font-weight: 600; color: var(--accent); }
+        ol.steps { margin: 8px 0 0; padding-left: 1.4em; font-size: 0.9rem; }
+        ol.steps li { margin: 2px 0; }
+        .coord { color: var(--coord); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .tip { margin: 7px 0 0; color: var(--muted); font-size: 0.84rem; }
+        .quest.on .name { text-decoration: line-through; color: var(--muted); }
+        .quest.on .steps, .quest.on .tip, .quest.on .reward { display: none; }
+        .fight { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer; }
+        footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+        footer a { color: inherit; }
+        h2.more { margin: 28px 0 0; font-size: 1.15rem; scroll-margin-top: 190px; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="sticky">
+            <div class="top">
+                <a class="back" href="index.html">回商場</a>
+                <nav class="pages" aria-label="資料頁">
+                    <a href="newbie.html" aria-current="page">新手</a>
+                    <a href="cards.html">家卡</a>
+                    <a href="toys.html">玩具</a>
+                    <a href="drops.html">掉寶</a>
+                    <a href="basic.html">基礎工作</a>
+                    <a href="craft.html">進階工作</a>
+                    <a href="pet.html">寵物</a>
+                    <a href="delevel.html">降等</a>
+                </nav>
+                <button class="theme" type="button" onclick="toggleTheme()">主題</button>
+            </div>
+            <div class="head">
+                <h1>新手 1 到 10 等</h1>
+                <div class="progress">
+                    <span id="progress"></span>
+                    <button class="ghost" id="reset" type="button">清除勾選</button>
+                </div>
+            </div>
+            <nav class="jump" id="jump" aria-label="跳到等級"></nav>
+        </div>
+        <p class="lead">自己解任務升到 10 等。照這樣走完，加上最下面兩個賺錢任務，大約有 15000 可因和 400 聲望。出生在綠夫村或伊利村，可以在市鎮中心外的傳送石找夢想仙子去夢想花園，再轉到吉恩村。</p>
+        <p class="warn">任務經驗超過這一等需要的部分會浪費。離升級只差 100 經驗時交 1000 經驗的任務，只拿到 100。交之前先確認離升級的差距不小於任務經驗。</p>
+        <div class="list" id="levels"></div>
+        <h2 class="more" id="more">可以順便做</h2>
+        <div class="list" id="extras"></div>
+        <footer>順序整理自巴哈姆特〈<a href="https://forum.gamer.com.tw/C.php?bsn=4211&amp;snA=11508" target="_blank" rel="noopener">2027童話國際服 - 開荒期1-60級保母級教學</a>〉，原文作者夜星。任務流程、限制和獎勵整理自巴哈姆特攻略百科〈<a href="https://wiki2.gamer.com.tw/wiki.php?n=4707:%E4%B8%80%E8%88%AC%E4%BB%BB%E5%8B%99" target="_blank" rel="noopener">一般任務</a>〉。順路做法整理自巴哈姆特精華區〈<a href="https://forum.gamer.com.tw/G2.php?bsn=4211&amp;sn=1485" target="_blank" rel="noopener">新手解任務升到十級的方法</a>〉，樓主銀魚。要看完整版，請到原文。</footer>
+    </div>
+    <script>
+        function q(town, name, reward, need, steps, tip) {
+            return { town: town, name: name, reward: reward, need: need, steps: steps, tip: tip || "" };
+        }
+        var LEVELS = [
+            { from: 1, exp: 80, fight: 80, quests: [] },
+            { from: 2, exp: 400, fight: 100, quests: [
+                q("吉恩村", "蘋果換桃子", "300 經驗、10 聲望", "", [
+                    "接安吉 (48:275) 的委託。",
+                    "往北找馬克 (46:167)，拿到一個桃子。",
+                    "回去找安吉。"
+                ])
+            ] },
+            { from: 3, exp: 880, fight: 0, quests: [
+                q("吉恩村", "握手言和", "500 經驗、10 聲望", "", [
+                    "斯坦 (35:198) 請你傳話給柯克。",
+                    "出南門往西南走，柯克 (35:375) 在往南綠野的傳點附近。",
+                    "和柯克說話後，回去找斯坦。"
+                ]),
+                q("吉恩村", "香噴噴的竹筒飯", "500 經驗、100 可因", "", [
+                    "凱茲 (67:190) 請你把竹筒飯送給拉斯。",
+                    "交給拉斯 (15:27)，再回去找凱茲。"
+                ], "和握手言和合起來是 1000 經驗，會多出來。銀魚的做法是兩個挑一個，再做市鎮中心 100 經驗的新手任務。阿爾的野牛要 20 聲望，兩個挑一個就選握手言和。"),
+                q("吉恩村", "阿爾的野牛", "打贏 500 可因，失敗 300 可因", "3 等、20 聲望", [
+                    "和阿爾 (48:187) 說話。",
+                    "到村外西北方打怪，戰鬥中隨機遇到 4 等野牛。",
+                    "打贏後回去找阿爾。"
+                ], "這 500 可因留著給老樹的思念學唱歌。")
+            ] },
+            { from: 4, exp: 1520, fight: 520, quests: [
+                q("吉恩村", "來自遠方的祝福", "1000 經驗、30 聲望", "", [
+                    "克拉亞妮 (65:195) 請你送信給她姊姊。",
+                    "交給北綠野土神殿外的妮基 (30:115)。"
+                ], "出發前先接游子身上衣 (42:103)，同一趟送給北綠野的盧 (88:32)。")
+            ] },
+            { from: 5, exp: 2320, fight: 320, quests: [
+                q("吉恩村", "游子身上衣", "2000 經驗、500 可因", "4 等", [
+                    "林達 (42:103) 請你送衣服。",
+                    "交給北綠野的盧 (88:32)。",
+                    "回去找林達才拿得到獎勵。"
+                ])
+            ] },
+            { from: 6, exp: 3280, fight: 580, quests: [
+                q("吉恩村", "老樹的思念", "2000 經驗、50 聲望", "", [
+                    "和拉斯身後的老樹 (15:21) 說話，選項依序 2、1、1。",
+                    "去找村長 (37:194)。",
+                    "找右上的卡彭 (16:25)，選第一個。",
+                    "到彩虹城東南的史安的家 (306:486)，花 500 可因學唱歌。屋頂是綠色的。",
+                    "回去唱歌給老樹聽，再去找村長。",
+                    "到彩虹城西北的卡力拉的家 (88:507) 找瓊莉。屋頂是紫色的。",
+                    "回去找老樹。"
+                ], "去彩虹城可以先做最下面的前進彩虹，10 等前傳送免費。"),
+                q("吉恩村", "拾金不昧", "700 經驗、30 聲望", "50 聲望", [
+                    "賽布 (30:259) 請你找錢包的失主。",
+                    "到吉恩村南門外找柯克 (35:375)。",
+                    "回去找賽布。"
+                ]),
+                q("吉恩村", "好吃的麵包", "雜糧麵包 5 個", "50 聲望", [
+                    "佛洛 (48:213) 請你去食品店拿麵包。",
+                    "到食品店 (63:194) 跟歐巴桑拿麵包。",
+                    "交給佛洛。"
+                ], "麵包留一個給想吃豬肉漢堡。"),
+                q("吉恩村", "想吃豬肉漢堡", "1000 可因、50 聲望", "30 聲望", [
+                    "接肯安 (32:103) 的委託。",
+                    "交 1 個雜糧麵包和 2 塊豬肉給肯安。"
+                ], "豬肉可以到肉品店買。"),
+                q("吉恩村", "狄卡的煩惱", "1000 可因或小恢復劑 15 瓶", "50 聲望", [
+                    "進酒館 (43:142) 找狄卡 (11:37)。",
+                    "女性角色先找賽司 (62:241)。",
+                    "分別找東南水池邊的阿格達 (69:283) 和雲兒的家 (43:107) 裡的雲兒。",
+                    "回去找狄卡選獎勵。"
+                ], "小恢復劑不能賣，也不能放銀行。")
+            ] },
+            { from: 7, exp: 4400, fight: 400, quests: [
+                q("彩虹城", "誰去掛鈴鐺", "2000 經驗、50 聲望", "", [
+                    "找莉芙 (125:440)，再到她旁邊藍綠色屋頂的諾頓的家 (126:430)。",
+                    "找惡霸泰勒 (138:496)，回去找諾頓。",
+                    "把鈴鐺拿給泰勒，他不要，再回諾頓那裡。",
+                    "到傳點旁藍綠色屋頂的伯斯的家 (154:375) 找伯斯，再找泰勒。",
+                    "交完鈴鐺回去找諾頓。"
+                ]),
+                q("彩虹城", "快樂王子銅像", "2000 經驗、快樂紅寶石 1 顆", "50 聲望", [
+                    "到彩虹城北方找快樂王子銅像 (182:292)。",
+                    "從西北門 (130:359) 出去往左，找梅爾 (86:344)。",
+                    "回報王子，再到左邊青綠色屋頂、木材行旁的司普的家 (124:509)。",
+                    "回報王子，再到右邊橘色房子、東邊傳點旁的朱麗的家 (278:412)。",
+                    "把朱麗給的鮮花獻給王子。"
+                ], "快樂紅寶石賣商店是 500 可因。")
+            ] },
+            { from: 8, exp: 5680, fight: 680, quests: [
+                q("金銀城", "賭術救人", "3000 經驗、50 聲望、珊瑚項鍊", "", [
+                    "潔西卡 (43:467) 請你找伊利村北方的畢拉索 (29:55)。",
+                    "再找金銀城的賭王蓋茲 (114:452)。",
+                    "回去找潔西卡，然後到酒館 (57:292) 找萊里。",
+                    "勸完萊里，回去找潔西卡。"
+                ], "經驗和聲望在萊里那裡拿。珊瑚項鍊是 10 等裝備，隨機一項屬性加 1。"),
+                q("伊利村", "心愛的他", "1000 經驗、20 聲望", "", [
+                    "酒館 (47:250) 的蘭達要 3 綑羊毛。",
+                    "湊齊 3 綑羊毛交給蘭達。"
+                ], "農家有賣羊毛。"),
+                q("伊利村", "魔法寶石", "500 經驗、50 聲望", "", [
+                    "肯得亞 (60:194) 請你去寶石店 (26:216) 找利亞姆拿寶石。",
+                    "把魔法寶石拿回去給肯得亞。"
+                ]),
+                q("吉恩村", "愛心炸雞排", "500 經驗、雜糧麵包 3 個", "30 聲望", [
+                    "芬妮 (56:186) 請你送炸雞排。",
+                    "交給羅布 (49:53)，拿經驗。",
+                    "回去找芬妮拿麵包。"
+                ])
+            ] },
+            { from: 9, exp: 7120, fight: 120, quests: [
+                q("害怕峽谷", "黑色寶石", "3000 經驗、2000 可因", "", [
+                    "神秘老人 (33:60) 請你找雷爾 (74:162)，他在伊利村村外右邊傳點前。",
+                    "再找貪婪郝治 (64:204)。",
+                    "在老人和郝治之間來回約五趟，最後以郝治結束。"
+                ], "順序是老人、雷爾、郝治，之後老人和郝治輪流各五次。可以和巡邏任務一起跑。"),
+                q("害怕峽谷", "巡邏任務", "3500 經驗、50 聲望、500 可因", "", [
+                    "找喬副隊長 (24:248)。",
+                    "在賽布 (23:25) 和維夫 (21:371) 之間來回三趟。",
+                    "路上遇到 7 等骷髏人攻擊阿不拉，打贏後跟阿不拉說話拿 500 可因。",
+                    "回去找喬副隊長。"
+                ], "沒救阿不拉只有 2500 經驗和 25 聲望。"),
+                q("青鳥城", "艾爾依的舞鞋", "500 經驗、50 聲望", "", [
+                    "艾爾依 (55:632) 要 5 張羊皮。",
+                    "交 5 張羊皮給艾爾依。"
+                ], "肉品店有賣羊皮，5 張共 160 可因。")
+            ] }
+        ];
+        var EXTRAS = [
+            { title: "去彩虹城之前", quests: [
+                q("吉恩村", "前進彩虹", "彩虹城傳送", "", [
+                    "到村外西北方找摩爾 (18:48)。",
+                    "他會隨機要 5 個蘋果、生薑、雞肉、雜魚或竹子。不想要就選不要，再說話會換一種。",
+                    "交了之後可以請他傳送到彩虹城。"
+                ], "10 等前免費，11 等起每次收等級乘 10。")
+            ] },
+            { title: "4 等去北綠野時", quests: [
+                q("北綠野", "荒廢的村落", "破舊的地圖", "", [
+                    "進上方的屋子 (55:41) 找文斯。",
+                    "選「沒事，打招呼而已...」，再答應幫他拿藥。",
+                    "到吉恩村醫院找小護士拿藥，回來交給文斯。"
+                ], "另一個選項會花 8000 可因。地圖是進沉睡村用的，可以交易。")
+            ] },
+            { title: "多賺一點錢", quests: [
+                q("微笑森林", "星星的銀幣", "5000 可因", "200 聲望", [
+                    "準備食物、羊毛帽、布鞋各一份。",
+                    "食物給貧窮的男人 (16:344)。",
+                    "羊毛帽給怕冷的小女孩 (12:295)。",
+                    "布鞋給赤腳老頭 (6:263)。",
+                    "開赤腳老頭右後方樹下的寶箱 (10:213)。"
+                ], "身上有卻不給會扣 5 聲望。商店價布鞋 60、羊毛帽 64、魚排或炸雞排 4 可因。"),
+                q("彩虹城", "玻璃鞋", "最多 5000 可因", "200 聲望", [
+                    "路 (216:598) 請你幫忙找人。",
+                    "到北方找仙杜拉拉 (189:363)。",
+                    "找瑪麗亞夫人 (109:480) 拿衣服和飾品。",
+                    "交回仙杜拉拉，再回去找路。"
+                ], "一路選好的拿 5000，全選壞的 3000。")
+            ] }
+        ];
+        var KEY = "newbie-quests";
+        var done = Object.create(null);
+        try {
+            var saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+            if (Array.isArray(saved)) saved.forEach(function (id) { if (typeof id === "string") done[id] = true; });
+        } catch (ignore) {}
+        function save() {
+            try { localStorage.setItem(KEY, JSON.stringify(Object.keys(done))); } catch (ignore) {}
+        }
+        function el(tag, cls, text) {
+            var node = document.createElement(tag);
+            if (cls) node.className = cls;
+            if (text != null) node.textContent = text;
+            return node;
+        }
+        function rich(tag, cls, text) {
+            var node = el(tag, cls);
+            String(text).split(/(\(\d+:\d+\))/).forEach(function (part, i) {
+                if (!part) return;
+                node.appendChild(i % 2 ? el("span", "coord", part) : document.createTextNode(part));
+            });
+            return node;
+        }
+        function check(id) {
+            var box = el("input");
+            box.type = "checkbox";
+            box.checked = !!done[id];
+            box.onchange = function () {
+                if (box.checked) done[id] = true; else delete done[id];
+                save();
+                render();
+            };
+            return box;
+        }
+        function quest(item) {
+            var card = el("article", "quest" + (done[item.name] ? " on" : ""));
+            var line = el("label", "line");
+            line.appendChild(check(item.name));
+            line.appendChild(el("span", "town", item.town));
+            line.appendChild(el("span", "name", item.name));
+            if (item.need) line.appendChild(el("span", "need", "需要 " + item.need));
+            card.appendChild(line);
+            card.appendChild(el("span", "reward", item.reward));
+            var steps = el("ol", "steps");
+            item.steps.forEach(function (s) { steps.appendChild(rich("li", "", s)); });
+            card.appendChild(steps);
+            if (item.tip) card.appendChild(rich("p", "tip", item.tip));
+            return card;
+        }
+        function block(id, title, exp, items, isDone) {
+            var card = el("section", "level" + (isDone ? " done" : ""));
+            if (id) card.id = id;
+            var top = el("div", "lvl");
+            top.appendChild(el("h2", "", title));
+            if (exp) top.appendChild(el("span", "exp", "升級要 " + exp + " 經驗"));
+            card.appendChild(top);
+            if (items.length) {
+                var grid = el("div", "quests");
+                items.forEach(function (item) { grid.appendChild(quest(item)); });
+                card.appendChild(grid);
+            } else {
+                top.style.marginBottom = "0";
+            }
+            return card;
+        }
+        function jumpTo(host, id, label, isDone) {
+            var a = el("a", isDone ? "done" : "", label);
+            a.href = "#" + id;
+            host.appendChild(a);
+        }
+        function render() {
+            var host = document.getElementById("levels");
+            var jump = document.getElementById("jump");
+            host.textContent = "";
+            jump.textContent = "";
+            var total = 0, count = 0;
+            LEVELS.forEach(function (lv) {
+                var fightId = "fight-" + lv.from;
+                var all = lv.quests.every(function (item) { return done[item.name]; }) && (!lv.fight || done[fightId]);
+                lv.quests.forEach(function (item) { total++; if (done[item.name]) count++; });
+                var id = "lv" + lv.from;
+                jumpTo(jump, id, lv.from + " 等", all);
+                var card = block(id, lv.from + " → " + (lv.from + 1) + " 等", lv.exp, lv.quests, all);
+                if (lv.fight) {
+                    var fight = el("label", "fight");
+                    fight.appendChild(check(fightId));
+                    var text = el("span", "", lv.quests.length ? "打怪補 " : "打怪 ");
+                    text.appendChild(el("b", "", lv.fight + " 經驗"));
+                    fight.appendChild(text);
+                    card.firstChild.appendChild(fight);
+                }
+                host.appendChild(card);
+            });
+            jumpTo(jump, "more", "順便做", false);
+            document.getElementById("progress").textContent = count + " / " + total + " 個任務";
+            var more = document.getElementById("extras");
+            more.textContent = "";
+            EXTRAS.forEach(function (group) {
+                more.appendChild(block("", group.title, 0, group.quests, false));
+            });
+        }
+        document.getElementById("reset").onclick = function () {
+            done = Object.create(null);
+            save();
+            render();
+        };
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            if (saved === "dark" || (!saved && dark)) document.documentElement.setAttribute("data-theme", "dark");
+        })();
+        function toggleTheme() {
+            var cur = document.documentElement.getAttribute("data-theme");
+            var next = cur === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+        render();
+    </script>
+</body>
+</html>
